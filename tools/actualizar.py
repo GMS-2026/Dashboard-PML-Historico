@@ -2,7 +2,7 @@
 import argparse,json,re,datetime,collections,pathlib,openpyxl
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 YEARS=list(range(2022,2027))
-LABELS={'01':'Ley 31728 · continuidad 2022','02':'Ley 32103 · Anexo III','03':'Ley 32185 · Anexo 08','05':'DS 175/229 · cohorte 2022','06':'Modificaciones presupuestarias','07':'Ley 32103 · Anexo X','08':'Ley 32513 · cohorte 2026','REV':'Pendiente de clasificación'}
+LABELS={'01':'Ley 31728 · continuidad 2022','02':'Ley 32103 · Anexo III','03':'Ley 32185 · Anexo 08','05':'DS 175/229 · origen 2022','06':'Modificaciones presupuestarias','07':'Ley 32103 · Anexo X','08':'Ley 32513 · origen 2026','REV':'Pendiente de clasificación'}
 def norms(v,y):
  if not v:return []
  s=str(v).upper(); out=[]
@@ -22,7 +22,7 @@ def classify(r):
  elif declared=='03' and not any(a[y] for y in (2022,2023,2024,2025)):p='REV';why='Etiqueta paquete 03 sin evidencia normativa 2025; requiere validación'
  elif not any(a.values()) and any((r.get(f'pim_{y}') or 0)>0 for y in YEARS):p='06';why='PIM registrado sin dispositivo anual'
  elif '32513' in a[2026] and not any(a[y] for y in range(2022,2026)):p='08';why='Ley 32513 en 2026 sin norma previa registrada'
- else:p='REV';why='No se pudo inferir cohorte de forma inequívoca'
+ else:p='REV';why='No se pudo inferir origen de forma inequívoca'
  return p,why,declared
 
 def main():

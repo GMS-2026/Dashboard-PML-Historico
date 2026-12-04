@@ -51,6 +51,12 @@ Crear el repositorio nuevo `Dashboard-PML` en GMS-2026, subir el contenido de es
 ## Versión 7
 - Universo analítico: 1,779 CUI de 1,794 en la fuente. Se excluyen por código de paquete 07 (12 del Anexo X sin dispositivo de transferencia registrado) y 06 (3 modificaciones presupuestarias), sin borrar datos; disponibles en Descargas y exportación completa. El CUI 2579897 se conserva como pendiente de clasificación de origen, con Ley 32513 registrada en 2026.
 - Las barras, segmentos, anillos, leyendas, indicadores y miniplanos de cartera admiten interacción (detalle o filtro territorial). El detalle de una barra o anillo financiero utiliza el ejercicio de la selección gráfica.
-- El Sankey empieza en el año del dispositivo real, sin nodo de ingreso. Las líneas toman el color del dispositivo de origen, los dispositivos descendientes mantienen la familia de color de su cohorte y los nodos con varios orígenes muestran bandas de entrada. Las ramas terminales no equivalen a una fecha de culminación física.
+- El Sankey empieza en el año del dispositivo real, sin nodo de ingreso. Las líneas toman el color del dispositivo de origen, los dispositivos descendientes mantienen la familia de color de su cartera de origen y los nodos con varios orígenes muestran bandas de entrada. Las ramas terminales no equivalen a una fecha de culminación física.
 - Mapa con fondo blanco, límites neutros, base detallada desaturada, escalas de mayor contraste, valores dentro de polígonos legibles y matriz navegable mientras se cargan los GeoJSON. Los recursos externos siguen requiriendo conectividad.
 - Verificación: sintaxis de módulos y generación de HTML con los datos completos; navegación visual no verificada por bloqueo del navegador del entorno.
+
+
+### V9
+- Cartera agrupada por el primer dispositivo legal registrado; 01 y 05 de la fuente se presentan juntos como DS 175/229-2022. La clasificación fuente permanece disponible para trazabilidad.
+- Los filtros de gráficos se aplican desde el detalle, se mantienen al navegar entre módulos y se restablecen mediante el control de selección o Restablecer filtros. Los detalles anidados permiten volver a la selección anterior o a la original.
+- Las trayectorias muestran los dispositivos de todos los ejercicios de cada grupo exacto de CUI; no se infiere orden dentro de un mismo año.
